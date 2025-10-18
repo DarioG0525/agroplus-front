@@ -1,0 +1,17 @@
+<mat-toolbar class="navbar">
+  <div class="navbar-content">
+    <div class="logo">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">Agropluss</span>
+    </div>
+    
+    <div class="user-section">
+      <mat-icon>account_circle</mat-icon>
+      <span class="user-name">{{ user?.name || 'Usuario' }}</span>
+      <button mat-raised-button color="warn" (click)="logout()" class="logout-btn">
+        <mat-icon>logout</mat-icon>
+        Cerrar Sesión
+      </button>
+    </div>
+  </div>
+</mat-toolbar>

@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar' : 'Nueva' }} Categoría</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="categoriaForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre Categoría</mat-label>
+      <input 
+        matInput 
+        formControlName="nombre_categoria" 
+        placeholder="Ej: Fertilizantes"
+        autofocus
+      >
+      <mat-error *ngIf="categoriaForm.get('nombre_categoria')?.invalid">
+        {{ getErrorMessage() }}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="onSubmit()"
+    [disabled]="categoriaForm.invalid"
+  >
+    {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>

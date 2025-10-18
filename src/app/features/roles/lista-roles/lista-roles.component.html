@@ -1,0 +1,72 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+
+<div class="page-container">
+  <div class="page-content">
+    <div class="page-header">
+      <h1 class="page-title">
+        <mat-icon>group</mat-icon>
+        Gestión de Roles
+      </h1>
+      <button mat-raised-button color="primary" (click)="abrirDialogoNuevo()">
+        <mat-icon>add</mat-icon>
+        Nuevo Rol
+      </button>
+    </div>
+
+    <div class="loading-container" *ngIf="loading">
+      <mat-spinner></mat-spinner>
+      <p>Cargando roles...</p>
+    </div>
+
+    <div class="table-container" *ngIf="!loading">
+      <table mat-table [dataSource]="roles" class="data-table">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id_rol">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let rol">{{ rol.id_rol }}</td>
+        </ng-container>
+
+        <!-- Nombre Column -->
+        <ng-container matColumnDef="nombre_rol">
+          <th mat-header-cell *matHeaderCellDef>Nombre Rol</th>
+          <td mat-cell *matCellDef="let rol">{{ rol.nombre_rol }}</td>
+        </ng-container>
+
+        <!-- Acciones Column -->
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let rol">
+            <button 
+              mat-icon-button 
+              color="primary" 
+              (click)="abrirDialogoEditar(rol)"
+              matTooltip="Editar"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button 
+              mat-icon-button 
+              color="warn" 
+              (click)="confirmarEliminar(rol)"
+              matTooltip="Eliminar"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+      </table>
+
+      <div class="empty-state" *ngIf="roles.length === 0">
+        <mat-icon>inbox</mat-icon>
+        <p>No hay roles registrados</p>
+        <button mat-raised-button color="primary" (click)="abrirDialogoNuevo()">
+          Crear primer rol
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

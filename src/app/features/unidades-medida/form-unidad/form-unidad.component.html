@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar' : 'Nueva' }} Unidad de Medida</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="unidadForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre Unidad de Medida</mat-label>
+      <input 
+        matInput 
+        formControlName="nombre_unidad_medida" 
+        placeholder="Ej: Kilogramo"
+        autofocus
+      >
+      <mat-error *ngIf="unidadForm.get('nombre_unidad_medida')?.invalid">
+        {{ getErrorMessage('nombre_unidad_medida') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Abreviatura</mat-label>
+      <input 
+        matInput 
+        formControlName="abreviatura" 
+        placeholder="Ej: Kg"
+        maxlength="5"
+      >
+      <mat-hint align="end">{{ unidadForm.get('abreviatura')?.value?.length || 0 }}/5</mat-hint>
+      <mat-error *ngIf="unidadForm.get('abreviatura')?.invalid">
+        {{ getErrorMessage('abreviatura') }}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="onSubmit()"
+    [disabled]="unidadForm.invalid"
+  >
+    {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>

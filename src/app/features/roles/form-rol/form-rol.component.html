@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar' : 'Nuevo' }} Rol</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="rolForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre Rol</mat-label>
+      <input 
+        matInput 
+        formControlName="nombre_rol" 
+        placeholder="Ej: Administrador"
+        autofocus
+      >
+      <mat-error *ngIf="rolForm.get('nombre_rol')?.invalid">
+        {{ getErrorMessage() }}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="onSubmit()"
+    [disabled]="rolForm.invalid"
+  >
+    {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>
